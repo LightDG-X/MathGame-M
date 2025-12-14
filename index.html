@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Master M.3 - เกมคณิตศาสตร์อัจฉริยะ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app">
+        <section id="screen-start" class="screen active">
+            <div class="logo-area">
+                <h1>Math Master <span class="badge">M.3</span></h1>
+                <p>ท้าทายสมอง ประลองความเร็ว</p>
+            </div>
+            <div class="card">
+                <input type="text" id="player-name" placeholder="กรอกชื่อผู้เล่น..." maxlength="15">
+                <button class="btn btn-primary" onclick="goToMenu()">เข้าสู่เกม</button>
+                <button class="btn btn-outline" onclick="showHowTo()">วิธีเล่น</button>
+                <button class="btn btn-outline" onclick="showLeaderboard()">ตารางคะแนน</button>
+            </div>
+        </section>
+
+        <section id="screen-menu" class="screen">
+            <header>
+                <h2>เลือกโหมดการเล่น</h2>
+                <button class="btn-small" onclick="goHome()">กลับ</button>
+            </header>
+            <div class="mode-grid">
+                <button class="mode-card" onclick="startGame('basic')">✖️➗ บวก ลบ คูณ หาร</button>
+                <button class="mode-card" onclick="startGame('area')">📐 การหาพื้นที่</button>
+                <button class="mode-card" onclick="startGame('variable')">🔍 การหาค่าตัวแปร</button>
+                <button class="mode-card" onclick="startGame('linear')">📈 สมการเชิงเส้น</button>
+                <button class="mode-card" onclick="startGame('quadratic')">² สมการกำลังสอง</button>
+                <button class="mode-card" onclick="startGame('geometry')">🛑 เรขาคณิต</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen">
+            <div class="game-header">
+                <div class="timer-box">⏳ <span id="timer">20</span>s</div>
+                <div class="score-box">คะแนน: <span id="current-score">0</span></div>
+                <div class="progress-box">ข้อที่: <span id="current-question-num">1</span>/10</div>
+            </div>
+            
+            <div class="question-card">
+                <h3 id="question-text">โจทย์จะปรากฏที่นี่</h3>
+                <div id="question-image-area"></div> </div>
+
+            <div class="answer-area" id="answers-grid">
+                </div>
+
+            <div class="game-controls">
+                <button class="btn btn-warning" onclick="skipQuestion()">ข้ามข้อนี้ (-5 คะแนน)</button>
+                <button class="btn btn-danger" onclick="quitGame()">ยกเลิกการเล่น</button>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div class="card result-card">
+                <h2>จบเกม!</h2>
+                <p class="player-label">ผู้เล่น: <span id="result-name"></span></p>
+                <div class="final-score" id="result-score">0</div>
+                <p>คะแนนรวม</p>
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="goToMenu()">เล่นอีกครั้ง</button>
+                    <button class="btn btn-outline" onclick="goHome()">หน้าหลัก</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-howto" class="screen">
+            <div class="content-box">
+                <h2>📖 วิธีการเล่น</h2>
+                <div class="howto-item">
+                    <h3>1. การเตรียมตัว</h3>
+                    <p>กรอกชื่อของคุณและเลือกโหมดคณิตศาสตร์ที่ต้องการท้าทาย</p>
+                </div>
+                <div class="howto-item">
+                    <h3>2. กติกา</h3>
+                    <p>มีเวลา <b>20 วินาที</b> ต่อ 1 ข้อ ทั้งหมด 10 ข้อ</p>
+                    <p>ตอบถูกได้ <b>+10 คะแนน</b> ตอบผิดไม่หักคะแนน</p>
+                </div>
+                <div class="howto-item">
+                    <h3>3. ตัวช่วย</h3>
+                    <p>สามารถกด <b>"ข้าม"</b> ได้ แต่จะถูกหัก 5 คะแนน</p>
+                </div>
+                <button class="btn btn-primary full-width" onclick="goHome()">เข้าใจแล้ว</button>
+            </div>
+        </section>
+
+        <section id="screen-leaderboard" class="screen">
+            <div class="content-box">
+                <h2>🏆 ตารางคะแนนสูงสุด</h2>
+                <ul id="leaderboard-list">
+                    </ul>
+                <button class="btn btn-primary full-width" onclick="goHome()">กลับ</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
